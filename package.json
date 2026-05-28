@@ -1,9 +1,9 @@
 {
-  "name": "itol-annotating",
+  "name": "treemeta",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Browser-only iTOL annotation file generator. Metadata-agnostic, column-first, no server.",
+  "description": "Browser-only phylogenetic tree annotation file generator. Metadata-agnostic, column-first, no server.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -2,7 +2,7 @@ import type {
   AnnotationCard,
   ColumnSpec,
   GeneratedFile,
-  ItolType,
+  AnnotationType,
   Table,
 } from '../types';
 
@@ -14,8 +14,8 @@ export type GeneratorContext = {
 };
 
 export type Generator = {
-  /** iTOL type this generator handles. */
-  type: ItolType;
+  /** Annotation type this generator handles. */
+  type: AnnotationType;
   /** Default options for a freshly added card. */
   defaultOptions: () => Record<string, unknown>;
   /** Build the .txt file. */

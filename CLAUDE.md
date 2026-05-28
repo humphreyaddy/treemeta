@@ -1,11 +1,11 @@
-# itol-annotator — project instructions
+# treemeta — project instructions
 
 A browser-only React + TypeScript SPA that turns metadata tables into iTOL
 annotation files. Anyone working in this repo (Claude or human) should
 respect the invariants in this file.
 
-Live: https://humphreyaddy.github.io/itol-annotator/
-Repo: https://github.com/humphreyaddy/itol-annotator
+Live: https://humphreyaddy.github.io/treemeta/
+Repo: https://github.com/humphreyaddy/treemeta
 
 ## Architecture invariants — do not break
 

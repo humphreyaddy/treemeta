@@ -1,4 +1,4 @@
-import type { ItolType } from '../types';
+import type { AnnotationType } from '../types';
 import { ANNOTATION_COMPATIBILITY } from '../types';
 import { binaryGenerator } from './binary';
 import { colorstripGenerator } from './colorstrip';
@@ -12,7 +12,7 @@ import { textGenerator } from './text';
 import { treeColorsGenerator } from './treeColors';
 import type { Generator } from './types';
 
-export const GENERATORS: Record<ItolType, Generator> = {
+export const GENERATORS: Record<AnnotationType, Generator> = {
   LABELS: labelsGenerator,
   DATASET_COLORSTRIP: colorstripGenerator,
   TREE_COLORS: treeColorsGenerator,
@@ -25,8 +25,8 @@ export const GENERATORS: Record<ItolType, Generator> = {
   DATASET_SYMBOL: symbolGenerator,
 };
 
-/** Friendly labels for the type dropdown — never overrides the iTOL spec name. */
-export const TYPE_DISPLAY: Record<ItolType, string> = {
+/** Friendly labels for the annotation type dropdown. */
+export const TYPE_DISPLAY: Record<AnnotationType, string> = {
   LABELS: 'Tip labels (rename tips)',
   DATASET_COLORSTRIP: 'Color strip ring',
   TREE_COLORS: 'Branch / label / clade colors',
@@ -39,6 +39,6 @@ export const TYPE_DISPLAY: Record<ItolType, string> = {
   DATASET_SYMBOL: 'Geometric symbols at tips',
 };
 
-export function compatibleTypes(effectiveType: keyof typeof ANNOTATION_COMPATIBILITY): ItolType[] {
+export function compatibleTypes(effectiveType: keyof typeof ANNOTATION_COMPATIBILITY): AnnotationType[] {
   return ANNOTATION_COMPATIBILITY[effectiveType];
 }

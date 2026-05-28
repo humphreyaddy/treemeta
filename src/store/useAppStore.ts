@@ -4,7 +4,7 @@ import type {
   ColumnSpec,
   ColumnType,
   GeneratedFile,
-  ItolType,
+  AnnotationType,
   SavedConfig,
   Table,
 } from '../types';
@@ -37,7 +37,7 @@ type State = {
   addCardForColumn: (col: string) => void;
   removeCard: (id: string) => void;
   updateCard: (id: string, patch: Partial<AnnotationCard>) => void;
-  changeCardType: (id: string, type: ItolType) => void;
+  changeCardType: (id: string, type: AnnotationType) => void;
   setTree: (newick: string | null, fileName?: string | null) => void;
 
   reset: () => void;
@@ -201,7 +201,7 @@ function makeDefaultCard(col: string, specs: ColumnSpec[]): AnnotationCard {
   };
 }
 
-function pickDefaultType(effective: ColumnType): ItolType {
+function pickDefaultType(effective: ColumnType): AnnotationType {
   switch (effective) {
     case 'categorical':
       return 'DATASET_COLORSTRIP';

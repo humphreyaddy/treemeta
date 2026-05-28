@@ -27,7 +27,7 @@ export type ColumnSpec = {
   numericMax?: number;
 };
 
-export type ItolType =
+export type AnnotationType =
   | 'LABELS'
   | 'DATASET_COLORSTRIP'
   | 'TREE_COLORS'
@@ -44,7 +44,7 @@ export type ItolType =
  * scattered if-statements — adding a new type means editing this object
  * and adding the generator module, nothing else.
  */
-export const ANNOTATION_COMPATIBILITY: Record<ColumnType, ItolType[]> = {
+export const ANNOTATION_COMPATIBILITY: Record<ColumnType, AnnotationType[]> = {
   categorical: [
     'DATASET_COLORSTRIP',
     'TREE_COLORS',
@@ -185,7 +185,7 @@ export type AnnotationCard = {
   id: string;
   /** 1+ columns from metadata. Most types use one; HEATMAP/PIECHART use many. */
   sourceColumns: string[];
-  annotationType: ItolType;
+  annotationType: AnnotationType;
   datasetLabel: string;
   options: Record<string, unknown>;
   perCategory?: Record<string, PerCategory>;
@@ -195,7 +195,7 @@ export type GeneratedFile = {
   filename: string;
   content: string;
   cardId: string;
-  annotationType: ItolType;
+  annotationType: AnnotationType;
 };
 
 export type SavedConfig = {

@@ -2,7 +2,7 @@ import { Trash2 } from 'lucide-react';
 import type {
   AnnotationCard as Card,
   ColumnSpec,
-  ItolType,
+  AnnotationType,
   PerCategory,
 } from '../types';
 import { compatibleTypes, GENERATORS, TYPE_DISPLAY } from '../generators';
@@ -14,14 +14,14 @@ type Props = {
   card: Card;
   specs: ColumnSpec[];
   onChange: (patch: Partial<Card>) => void;
-  onChangeType: (t: ItolType) => void;
+  onChangeType: (t: AnnotationType) => void;
   onRemove: () => void;
 };
 
 export function AnnotationCardView({ card, specs, onChange, onChangeType, onRemove }: Props) {
   const primaryCol = card.sourceColumns[0];
   const spec = specs.find((s) => s.name === primaryCol);
-  const allowedTypes: ItolType[] = spec ? compatibleTypes(spec.effectiveType) : [];
+  const allowedTypes: AnnotationType[] = spec ? compatibleTypes(spec.effectiveType) : [];
 
   const handlePerCategory = (
     value: string,
@@ -33,7 +33,7 @@ export function AnnotationCardView({ card, specs, onChange, onChangeType, onRemo
     onChange({ perCategory: next });
   };
 
-  const ensureCompatibleType = (t: ItolType) => {
+  const ensureCompatibleType = (t: AnnotationType) => {
     if (allowedTypes.includes(t)) return t;
     return allowedTypes[0] ?? card.annotationType;
   };
@@ -58,7 +58,7 @@ export function AnnotationCardView({ card, specs, onChange, onChangeType, onRemo
               className="select"
               value={card.annotationType}
               onChange={(e) => {
-                const t = ensureCompatibleType(e.target.value as ItolType);
+                const t = ensureCompatibleType(e.target.value as AnnotationType);
                 onChangeType(t);
               }}
             >

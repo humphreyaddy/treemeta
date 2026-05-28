@@ -4,7 +4,7 @@ import type {
   ColorstripOptions,
   GradientOptions,
   HeatmapOptions,
-  ItolType,
+  AnnotationType,
   LabelsOptions,
   PiechartOptions,
   SimpleBarOptions,
@@ -22,7 +22,7 @@ type Props = {
 };
 
 export function OptionsForm({ card, paletteNames, scaleNames, onChange }: Props) {
-  const t: ItolType = card.annotationType;
+  const t: AnnotationType = card.annotationType;
   if (t === 'DATASET_COLORSTRIP') {
     const o = card.options as ColorstripOptions;
     return (

@@ -79,12 +79,12 @@ export default function App() {
   const downloadZip = async () => {
     if (generated.length === 0) return;
     const blob = await bundleZip(generated);
-    downloadBlob(blob, 'itol_annotations.zip');
+    downloadBlob(blob, 'treemeta_annotations.zip');
   };
 
   const exportConfig = () => {
     const cfg = store.exportConfig();
-    downloadText(JSON.stringify(cfg, null, 2), 'itol_annotations_config.json');
+    downloadText(JSON.stringify(cfg, null, 2), 'treemeta_config.json');
   };
 
   const importConfig = async (file: File) => {
@@ -254,7 +254,7 @@ export default function App() {
         >
           {downloadBlocked && (
             <div role="alert" className="mb-3 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900">
-              <strong>None of your metadata IDs match the tree.</strong> iTOL will reject
+              <strong>None of your metadata IDs match the tree.</strong> Your tree viewer will reject
               these files. Common cause: the wrong column is selected as the ID column —
               go back to step 2 and pick the column whose values are sample / tip names
               (e.g. <code>SAMPLE_001</code>), not a category like <code>sex</code> or
@@ -306,9 +306,9 @@ function Header() {
   return (
     <header className="flex items-center justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">iTOL annotation generator</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">TreeMeta</h1>
         <p className="text-sm text-ink-500">
-          Drop your metadata, pick what to annotate, download iTOL-ready files.
+          Drop your metadata, pick what to annotate, download tree annotation files.
         </p>
       </div>
       <div className="flex items-center gap-2">

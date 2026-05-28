@@ -3,7 +3,7 @@ import { ANNOTATION_COMPATIBILITY } from '../src/types';
 import { GENERATORS, compatibleTypes } from '../src/generators';
 
 describe('generator registry', () => {
-  it('has a generator for every iTOL type listed in compatibility', () => {
+  it('has a generator for every annotation type listed in compatibility', () => {
     const referenced = new Set<string>();
     for (const list of Object.values(ANNOTATION_COMPATIBILITY)) {
       for (const t of list) referenced.add(t);

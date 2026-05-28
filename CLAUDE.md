@@ -1,7 +1,7 @@
 # treemeta — project instructions
 
-A browser-only React + TypeScript SPA that turns metadata tables into iTOL
-annotation files. Anyone working in this repo (Claude or human) should
+A browser-only React + TypeScript SPA that turns metadata tables into
+phylogenetic tree annotation files. Anyone working in this repo (Claude or human) should
 respect the invariants in this file.
 
 Live: https://humphreyaddy.github.io/treemeta/
@@ -46,7 +46,7 @@ Repo: https://github.com/humphreyaddy/treemeta
 ```
 src/
 ├── core/         pure logic (parse, infer, palettes, newick, tree, geojson, microreact, idColumn, zip)
-├── generators/   one TS module per iTOL annotation type + registry
+├── generators/   one TS module per annotation type + registry
 ├── components/   React UI; no logic of substance lives here
 ├── store/        Zustand app store
 └── types.ts      ALL domain types in one file
@@ -70,7 +70,7 @@ npm run preview      # serve the built bundle
 - Read [PLAN.md](PLAN.md) for the original architectural intent.
 - If you're adding a new file format (input or annotation), put the parser
   in `src/core/` and the test alongside in `tests/`.
-- If you're adding a new iTOL annotation type, drop a module in
+- If you're adding a new annotation type, drop a module in
   `src/generators/`, register it in `src/generators/index.ts`, and update
   `ANNOTATION_COMPATIBILITY` in `src/types.ts`.
 - Run `npm run typecheck && npm test` before committing.

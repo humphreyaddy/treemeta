@@ -1,9 +1,8 @@
-# iTOL annotation generator
+# TreeMeta
 
-A free, browser-only tool that turns any metadata table into
-[iTOL](https://itol.embl.de/) annotation files — `DATASET_COLORSTRIP`,
-`DATASET_HEATMAP`, `DATASET_BINARY`, `LABELS`, `TREE_COLORS`, and the rest —
-ready to drag straight into iTOL.
+A free, browser-only tool that turns any metadata table into phylogenetic tree
+annotation files — `DATASET_COLORSTRIP`, `DATASET_HEATMAP`, `DATASET_BINARY`,
+`LABELS`, `TREE_COLORS`, and more — ready to load into your tree viewer.
 
 **Metadata formats supported:** CSV, TSV, TAB, TXT, DAT, XLSX, XLS, ODS, JSON, GeoJSON, Microreact (`.microreact`).
 **Tree formats supported (for ID validation):** Newick (`.nwk`/`.tree`/`.tre`/`.newick`), NHX (extended Newick), Nexus (`.nex`/`.nexus`, including `TRANSLATE` blocks), PhyloXML (`.xml`/`.phyloxml`), NeXML (`.nexml`), and Graphviz DOT (`.dot`/`.gv`).
@@ -16,8 +15,8 @@ slots from a single drop.
 
 - **Zero install.** Open `index.html` (or visit the deployed page); no server,
   no Python, no build step.
-- **Zero cost.** No iTOL Pro requirement. The tool only emits files you then
-  drop into iTOL's free interface.
+- **Zero cost.** Free to use. The tool only emits annotation files you load
+  into your tree viewer.
 - **Your metadata never leaves your computer.** Parsing and file generation
   happen entirely in your browser tab. The page makes no network requests
   after it loads. A strict Content-Security-Policy is set in `index.html`.
@@ -25,12 +24,12 @@ slots from a single drop.
   metadata. The tool reads the headers and infers datatypes; nothing about
   your domain is hardcoded.
 - **Column-first UX.** You see all your columns and their detected datatypes,
-  tick the ones you want to use, and *then* pick the iTOL annotation type from
+  tick the ones you want to use, and *then* pick the annotation type from
   a dropdown filtered to what's compatible with each column.
 
 ## Annotation types supported
 
-| iTOL type             | Accepts                       |
+| Type                  | Accepts                       |
 |-----------------------|-------------------------------|
 | `LABELS`              | text / categorical            |
 | `DATASET_COLORSTRIP`  | categorical                   |
@@ -43,7 +42,7 @@ slots from a single drop.
 | `DATASET_PIECHART`    | numeric (N columns)           |
 | `DATASET_SYMBOL`      | categorical                   |
 
-For each type, the GUI exposes the iTOL fields most users want to tune
+For each type, the GUI exposes the fields most users want to tune
 (palette, strip width, border, scope, line style, color scale, normalisation,
 shape, position, …) plus per-category overrides — color, legend label,
 shape, scope.
@@ -94,24 +93,23 @@ src/
 ├── main.tsx, App.tsx
 ├── components/        ← React UI
 ├── core/              ← parse, infer, palettes, newick, zip, safeName
-├── generators/        ← one module per iTOL type + a registry
+├── generators/        ← one module per annotation type + a registry
 ├── store/             ← Zustand state
 └── types.ts           ← all domain types in one file
 tests/                 ← Vitest unit tests
 ```
 
-Adding a new iTOL annotation type = add a generator file in
+Adding a new annotation type = add a generator file in
 `src/generators/`, register it in `src/generators/index.ts`, and (if it
 applies to a new datatype) update `ANNOTATION_COMPATIBILITY` in
 `src/types.ts`. The dropdown in the UI updates automatically.
 
 ## Strengths
 
-- **To be maintained frequently.** Modern stack (Vite + TypeScript + React 18).
+- **Actively maintained.** Modern stack (Vite + TypeScript + React 18).
 - **No CLI to install.** Runs in the browser on any OS.
-- **No data leaves your machine.** Upstream ran locally too, but ours is
-  explicit about it: strict CSP, no network calls after load.
-- **More annotation types** out of the box — 10 vs upstream's smaller set.
+- **No data leaves your machine.** Strict CSP, no network calls after load.
+- **10 annotation types** out of the box.
 - **GUI** with column-first selection, datatype-filtered annotation
   dropdowns, per-category color / shape / scope controls, live preview, and
   zip / single-file download.

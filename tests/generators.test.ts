@@ -215,7 +215,7 @@ describe('GRADIENT generator', () => {
 });
 
 describe('TEXT generator', () => {
-  it('emits an iTOL DATASET_TEXT row per id', () => {
+  it('emits a DATASET_TEXT row per id', () => {
     const out = GENERATORS.DATASET_TEXT.generate({
       table: tbl,
       idColumn: 'id',

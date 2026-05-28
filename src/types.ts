@@ -1,5 +1,5 @@
 /**
- * Domain types. No iTOL annotation type, no metadata column name, and no
+ * Domain types. No annotation type name, no metadata column name, and no
  * "real-world" value (taxa, regions, …) is ever hardcoded in the app —
  * everything is read from the user's file at runtime.
  */
@@ -68,16 +68,16 @@ export const ANNOTATION_COMPATIBILITY: Record<ColumnType, AnnotationType[]> = {
   text: ['LABELS', 'DATASET_TEXT'],
 };
 
-export type ItolScope = 'label' | 'branch' | 'clade' | 'range';
-export type ItolLineStyle = 'normal' | 'dashed' | 'dotted';
+export type TreeScope = 'label' | 'branch' | 'clade' | 'range';
+export type TreeLineStyle = 'normal' | 'dashed' | 'dotted';
 
 export type PerCategory = {
   color: string;
   legendLabel?: string;
-  /** 1=square 2=circle 3=star 4=right-tri 5=left-tri 6=checkmark — iTOL spec */
+  /** 1=square 2=circle 3=star 4=right-tri 5=left-tri 6=checkmark */
   shape?: number;
-  scope?: ItolScope;
-  style?: ItolLineStyle;
+  scope?: TreeScope;
+  style?: TreeLineStyle;
   width?: number;
 };
 
@@ -92,8 +92,8 @@ export type ColorstripOptions = {
 
 export type TreeColorsOptions = {
   palette: string;
-  defaultScope: ItolScope;
-  defaultStyle: ItolLineStyle;
+  defaultScope: TreeScope;
+  defaultStyle: TreeLineStyle;
   defaultWidth: number;
 };
 
